@@ -1,0 +1,83 @@
+﻿@model VoterList.Models.RegisterModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-7">
+
+        <div class="card shadow-lg border-0 rounded-4">
+
+            <!-- Header -->
+            <div class="card-header bg-primary text-white text-center rounded-top-4">
+                <h4 class="mb-0">
+                    <i class="bi bi-person-badge me-2"></i>
+                    My Profile
+                </h4>
+            </div>
+
+            <!-- Body -->
+            <div class="card-body p-4">
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-semibold text-muted">Full Name</div>
+                    <div class="col-sm-8">@Model.FullName</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-semibold text-muted">Email</div>
+                    <div class="col-sm-8">@Model.Email</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-semibold text-muted">Voter ID</div>
+                    <div class="col-sm-8">@Model.VoterId</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-semibold text-muted">Date of Birth</div>
+                    <div class="col-sm-8">
+                        @Model.DateOfBirth.ToString("dd MMM yyyy")
+                    </div>
+                </div>
+
+                <!-- FIXED AADHAAR (long → string) -->
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-semibold text-muted">Aadhaar</div>
+                    <div class="col-sm-8">
+                        @Model.Aadhaar
+                    </div>
+                </div>
+
+
+                <div class="row mb-3">
+                    <div class="col-sm-4 fw-semibold text-muted">Address</div>
+                    <div class="col-sm-8">@Model.Address</div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-sm-4 fw-semibold text-muted">State</div>
+                    <div class="col-sm-8">@Model.State</div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Dashboard" class="btn btn-outline-primary">
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Back
+                    </a>
+
+                    <a asp-action="RequestChange"
+                       asp-controller="Account"
+                       class="btn btn-warning">
+                        <i class="bi bi-pencil-square me-1"></i>
+                        Request Change
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

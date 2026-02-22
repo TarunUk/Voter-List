@@ -1,0 +1,112 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-7">
+
+        <div class="card shadow-lg border-0 rounded-4 text-center">
+
+            <!-- Header -->
+            <div class="card-header bg-success text-white rounded-top-4">
+                <h3 class="mb-0">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    Welcome, Admin
+                </h3>
+            </div>
+
+            <!-- Body -->
+            <div class="card-body p-5">
+
+                <p class="lead mb-4">
+                    Admin Dashboard
+                </p>
+
+                <hr class="mb-4" />
+
+                <!-- Action Buttons -->
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+
+                    <a asp-action="ViewUsers"
+                       class="btn btn-outline-primary btn-lg px-4">
+                        <i class="bi bi-person-lines-fill me-2"></i>
+                        View Users
+                    </a>
+
+                    <a asp-action="ViewRequests"
+                       class="btn btn-outline-warning btn-lg px-4">
+                        <i class="bi bi-bar-chart-fill me-2"></i>
+                        View Requests
+                    </a>
+
+                    <a asp-action="EditUser"
+                       class="btn btn-outline-danger btn-lg px-4">
+                        <i class="bi bi-box-arrow-right me-2"></i>
+                        Edit Users
+                    </a>
+
+                    <a asp-controller="Admin" asp-action="Logout" class="btn btn-danger">
+                        Logout
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    }
+
+    .dashboard-wrapper {
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .dashboard-card {
+        background: #ffffff;
+    }
+
+    .dashboard-header {
+        background: linear-gradient(135deg, #1f1f1f, #2b2b2b);
+    }
+
+    .voter-id-box {
+        background: #f4f6f9;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+        color: #0d6efd;
+    }
+
+    .btn-dashboard {
+        padding: 14px;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-profile {
+        background: #0d6efd;
+        color: #fff;
+    }
+
+    .btn-status {
+        background: #ffc107;
+        color: #000;
+    }
+
+    .btn-logout {
+        background: #dc3545;
+        color: #fff;
+    }
+
+    .btn-dashboard:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+</style>

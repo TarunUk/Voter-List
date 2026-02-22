@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-5 text-center">
+
+        <h1 class="display-4 text-success">🎉 Welcome to Voter Portal</h1>
+
+        <p class="lead mt-3">
+            You have successfully logged in.
+        </p>
+
+        <hr />
+
+        <div class="mt-4">
+            <a asp-controller="Account" asp-action="Login"
+               class="btn btn-danger px-4">
+                Logout
+            </a>
+        </div>
+
+    </div>
+</div>

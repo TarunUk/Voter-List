@@ -1,0 +1,153 @@
+﻿@{
+    ViewData["Title"] = "Admin Login";
+   
+}
+
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    }
+
+    .login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .login-header {
+        background: linear-gradient(135deg, #1f1f1f, #343a40);
+        color: #fff;
+        text-align: center;
+        padding: 28px 20px;
+    }
+
+        .login-header i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+    .login-body {
+        background: #ffffff;
+        padding: 30px;
+    }
+
+    .form-control {
+        height: 46px;
+    }
+
+    .btn-login {
+        height: 48px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+        border: none;
+    }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #0b5ed7, #0a58ca);
+        }
+
+    .security-note {
+        font-size: 0.85rem;
+        color: #6c757d;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    /* IMPORTANT: Razor-safe keyframes */
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <!-- Header -->
+        <div class="login-header">
+            <i class="bi bi-building-lock"></i>
+            <h4 class="mb-1">Election Administration Portal</h4>
+            <small>Authorized Personnel Only</small>
+        </div>
+
+        <!-- Body -->
+        <div class="login-body">
+
+            <h5 class="text-center mb-4 fw-semibold">Admin Login</h5>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger text-center">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                    @ViewBag.Error
+                </div>
+            }
+
+           
+                <form asp-controller="Admin" asp-action="Login" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-person-fill"></i>
+                        </span>
+                        <input type="text"
+                               name="username"
+                               class="form-control"
+                               placeholder="Enter admin username"
+                               required />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-lock-fill"></i>
+                        </span>
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               placeholder="Enter password"
+                               required />
+                    </div>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-login">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        Secure Login
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="security-note">
+                <i class="bi bi-shield-check me-1"></i>
+                This system is monitored and secured
+            </div>
+
+        </div>
+    </div>
+</div>
